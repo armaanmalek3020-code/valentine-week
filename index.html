@@ -1,0 +1,183 @@
+<!DOCTYPE html><html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Valentine Week ❤️</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Great+Vibes&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }.card {
+  background: rgba(255,255,255,0.96);
+  border-radius: 24px;
+  padding: 28px 24px 32px;
+  width: 92%;
+  max-width: 420px;
+  text-align: center;
+  box-shadow: 0 20px 50px rgba(0,0,0,0.15);
+  animation: popIn 0.7s ease;
+}
+
+img {
+  width: 100%;
+  border-radius: 16px;
+  margin-bottom: 14px;
+  object-fit: cover;
+}
+
+h1 {
+  font-family: 'Great Vibes', cursive;
+  font-size: 40px;
+  margin: 0 0 8px;
+  color: #ff4d6d;
+}
+
+p {
+  font-size: 14.5px;
+  line-height: 1.6;
+  color: #444;
+  margin: 8px 0 14px;
+}
+
+.buttons {
+  margin-top: 18px;
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+button {
+  border: none;
+  padding: 12px 22px;
+  border-radius: 999px;
+  font-size: 14.5px;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 18px rgba(0,0,0,0.15);
+}
+
+.yes { background: #ff4d6d; color: white; }
+.no { background: #f1f1f1; color: #555; }
+.hidden { display: none; }
+
+.heart {
+  position: fixed;
+  bottom: -20px;
+  font-size: 18px;
+  animation: floatUp 5s linear infinite;
+  opacity: 0.7;
+}
+
+@keyframes popIn {
+  from { transform: scale(0.85); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+@keyframes floatUp {
+  from { transform: translateY(0); opacity: 0.8; }
+  to { transform: translateY(-110vh); opacity: 0; }
+}
+
+  </style>
+</head>
+<body><script>
+  /* PERSONALISE HERE */
+  const herName = "Nikhat"; // change this
+
+  /* Valentine week dates (Feb 7 to Feb 13) */
+  const startDate = new Date(new Date().getFullYear(), 1, 7);
+  const today = new Date();
+  const dayIndex = Math.min(Math.floor((today - startDate) / (1000*60*60*24)), 7);
+</script><!-- DAY 1 --><div class="card" id="day1">
+  <img src="photo1.jpg" />
+  <h1>Rose Day 🌹</h1>
+  <p>For you, <b><script>document.write(herName)</script></b> — every rose feels like it was made just to remind me of you.</p>
+  <div class="buttons"><button class="yes" onclick="nextDay(1)">Accept my rose 🌹</button></div>
+</div><!-- DAY 2 --><div class="card hidden" id="day2">
+  <img src="photo2.jpg" />
+  <h1>Propose Day 💍</h1>
+  <p><script>document.write(herName)</script>, life feels calmer, happier, and brighter with you beside me.</p>
+  <div class="buttons"><button class="yes" onclick="nextDay(2)">Stay with me ❤️</button></div>
+</div><!-- DAY 3 --><div class="card hidden" id="day3">
+  <img src="photo3.jpg" />
+  <h1>Chocolate Day 🍫</h1>
+  <p>You’re sweeter than every chocolate in the world combined.</p>
+  <div class="buttons"><button class="yes" onclick="nextDay(3)">Share chocolates 😋</button></div>
+</div><!-- DAY 4 --><div class="card hidden" id="day4">
+  <img src="photo4.jpg" />
+  <h1>Teddy Day 🧸</h1>
+  <p>If this teddy could hug you, it would never let go.</p>
+  <div class="buttons"><button class="yes" onclick="nextDay(4)">Hug me 🧸</button></div>
+</div><!-- DAY 5 --><div class="card hidden" id="day5">
+  <img src="photo5.jpg" />
+  <h1>Promise Day 🤞</h1>
+  <p>I promise to choose you — today, tomorrow, always.</p>
+  <div class="buttons"><button class="yes" onclick="nextDay(5)">I trust you 🤍</button></div>
+</div><!-- DAY 6 --><div class="card hidden" id="day6">
+  <img src="photo6.jpg" />
+  <h1>Hug Day 🤗</h1>
+  <p>This hug is tight, warm, and meant only for you.</p>
+  <div class="buttons"><button class="yes" onclick="nextDay(6)">Hold me 💞</button></div>
+</div><!-- DAY 7 --><div class="card hidden" id="day7">
+  <img src="photo7.jpg" />
+  <h1>Kiss Day 💋</h1>
+  <p>One soft kiss to seal everything we are.</p>
+  <div class="buttons"><button class="yes" onclick="finalDay()">Come here 😘</button></div>
+</div><!-- FINAL VALENTINE --><div class="card hidden" id="final">
+  <h1>Will you be my Valentine? ❤️</h1>
+  <p>Not just today, but every day after this.</p>
+  <div class="buttons">
+    <button class="yes" onclick="hearts()">YES 💖</button>
+    <button class="no" onclick="moveNo(this)">No 🙄</button>
+  </div>
+</div><script>
+  function nextDay(day) {
+    document.getElementById('day' + day).classList.add('hidden');
+    document.getElementById('day' + (day + 1)).classList.remove('hidden');
+    hearts();
+  }
+
+  function finalDay() {
+    document.getElementById('day7').classList.add('hidden');
+    document.getElementById('final').classList.remove('hidden');
+    hearts();
+  }
+
+  function moveNo(btn) {
+    btn.style.transform = `translate(${Math.random()*100 - 50}px, ${Math.random()*80 - 40}px)`;
+  }
+
+  function hearts() {
+    for (let i = 0; i < 10; i++) {
+      const heart = document.createElement('div');
+      heart.className = 'heart';
+      heart.innerText = '❤️';
+      heart.style.left = Math.random() * 100 + 'vw';
+      heart.style.animationDuration = 3 + Math.random() * 3 + 's';
+      document.body.appendChild(heart);
+      setTimeout(() => heart.remove(), 6000);
+    }
+  }
+
+  /* AUTO UNLOCK */
+  for (let i = 1; i <= 7; i++) {
+    if (i <= dayIndex + 1) {
+      document.getElementById('day' + i).classList.add('hidden');
+    }
+  }
+  document.getElementById('day' + Math.min(dayIndex + 1, 7)).classList.remove('hidden');
+</script></body>
+</html>
